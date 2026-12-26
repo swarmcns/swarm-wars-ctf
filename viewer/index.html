@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="auto">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self';">
+  <title>Swarm Wars CTF — Replay Viewer</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span class="brand-name">SwarmCNS Hub</span>
+      <span class="brand-sep">/</span>
+      <span class="brand-sub">swarm-wars-ctf</span>
+    </div>
+    <div class="topbar-actions">
+      <label class="file-btn" for="replay-file">Load Replay JSON</label>
+      <input id="replay-file" type="file" accept=".json,application/json" hidden>
+      <button id="theme-toggle" class="icon-btn" type="button" aria-label="Toggle Light or Dark theme">Theme: Auto</button>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section id="beat-banner" class="beat-banner" hidden>
+      <span class="beat-pill">CHALLENGE</span>
+      <span id="beat-text" class="beat-text"></span>
+      <button id="beat-copy" class="ghost-btn" type="button">Copy Link</button>
+    </section>
+
+    <section class="scoreboard" aria-label="Match telemetry">
+      <div class="team-card team-a">
+        <div class="team-label">TEAM A (CORAL)</div>
+        <div id="bot-a-label" class="team-id">Bot A</div>
+        <div id="score-a" class="team-score">0</div>
+        <div id="stats-a" class="team-stats">Caps 0 · Tags 0 · Pkts 0</div>
+      </div>
+
+      <div class="match-meta">
+        <div id="status-badge" class="status-badge">READY</div>
+        <div id="turn-counter" class="turn-counter">Turn 0 / 120</div>
+        <div id="seed-label" class="meta-line">Seed —</div>
+        <div id="size-label" class="meta-line">Replay —</div>
+      </div>
+
+      <div class="team-card team-b">
+        <div class="team-label">TEAM B (NAVY)</div>
+        <div id="bot-b-label" class="team-id">Bot B</div>
+        <div id="score-b" class="team-score">0</div>
+        <div id="stats-b" class="team-stats">Caps 0 · Tags 0 · Pkts 0</div>
+      </div>
+    </section>
+
+    <section class="arena-wrap">
+      <canvas id="arena-canvas" width="910" height="630" aria-label="Swarm Wars CTF replay arena"></canvas>
+      <div id="event-toast" class="event-toast" aria-live="polite"></div>
+    </section>
+
+    <section class="controls" aria-label="Playback controls">
+      <button id="play-btn" class="primary-btn" type="button">Play</button>
+      <button id="restart-btn" class="ghost-btn" type="button">Restart</button>
+      <input id="scrub-bar" class="scrub-bar" type="range" min="0" max="120" value="0" step="1" aria-label="Replay turn scrubber">
+      <div class="speed-group" role="group" aria-label="Playback speed">
+        <button class="speed-btn" data-speed="0.5" type="button">0.5x</button>
+        <button class="speed-btn active" data-speed="1" type="button">1x</button>
+        <button class="speed-btn" data-speed="2" type="button">2x</button>
+        <button class="speed-btn" data-speed="4" type="button">4x</button>
+      </div>
+      <span id="clock-label" class="clock-label">0.0s / 20.0s</span>
+    </section>
+
+    <p id="error-banner" class="error-banner" hidden></p>
+  </main>
+
+  <script src="replay.js" defer></script>
+</body>
+</html>

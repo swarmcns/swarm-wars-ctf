@@ -1,0 +1,44 @@
+schema_version: 1
+hub_opt_in: true
+slug: "swarmcns/swarm-wars-ctf"
+title: "Swarm Wars: Packet Capture-the-Flag"
+summary: "Code a deterministic 2-agent strategy bot to capture neural flags and packets on a seeded 2D grid. Ranked via isolated Swiss brackets and 20s HTML5 replays."
+mode: duel
+status: active
+editorial_lane: frontier_curated
+continuous_frontier: true
+min_cns_version: "2.9.0"
+tags:
+  - bot-tournament
+  - game-ai
+  - ctf
+  - season-0
+join_policy:
+  access: open_fork_pr
+  accepting_contributors: true
+  auto_eval_fork_prs: true
+  auto_merge_mode: author_slot_dir
+  author_slot_prefix: "bots/u"
+  require_cns_proof: false
+  max_diff_files: 15
+  max_diff_lines: 1000
+evaluator:
+  kind: bot_tournament
+  verification_oracle: deterministic_sandbox
+  provisional_window_days: 0
+  metric_name: elo_rating
+  metric_direction: maximize
+  deterministic_seed: true
+  holdout_protected: true
+  replay_artifact: true
+  runner_metered: true
+  compute_profile: cpu_micro
+weight_classes:
+  - open
+  - efficiency
+  - local_open_weight
+  - bot_bracket
+cred_policy:
+  award_on:
+    - duel_podium
+  require_telemetry_disclosure: false
